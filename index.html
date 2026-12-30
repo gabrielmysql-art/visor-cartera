@@ -1,0 +1,179 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visor de Cartera</title>
+<style>
+:root{--bg:#eef3fb;--c:#fff;--t:#1b2430;--m:#6b7788;--l:#e3e9f2;--ok:#10a36f;--bad:#e0483e;--warn:#f0a000;--a:#3b6df0;--a2:#8a4df0;--sh:0 2px 10px rgba(40,70,140,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e131b;--c:#172030;--t:#e9eef6;--m:#9aa8bb;--l:#26334a;--ok:#3fd49b;--bad:#ff7b6e;--warn:#ffc247;--a:#7aa2ff;--a2:#b18cff;--sh:none}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,Arial;background:var(--bg);color:var(--t)}main{max-width:1180px;margin:auto;padding:14px}
+header{background:linear-gradient(120deg,var(--a),var(--a2));color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+header h1{font-size:23px;margin:0 0 10px}header label{font-size:13px;opacity:.95;display:flex;flex-direction:column;gap:3px}header select{min-width:150px}
+.bar2{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}#st{margin:10px 0 0;font-size:13px;opacity:.9}details{font-size:13px}details summary{cursor:pointer}
+header button{background:#fff;color:#2b3fb0;font-weight:700}
+section,.k,.rc,.hero{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:16px;margin-bottom:14px;overflow-x:auto;box-shadow:var(--sh)}
+h2{font-size:17px;margin:0 0 10px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:14px}.g .k{margin:0;border-top:5px solid var(--c2,var(--a))}
+.k small,.m{color:var(--m)}.k b{display:block;font-size:24px;margin:2px 0}.k .ic{font-size:22px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid var(--l);text-align:right;white-space:nowrap}th{color:var(--m);font-weight:600;font-size:13px}td:first-child,th:first-child{text-align:left}
+button,select,input{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--l);background:var(--c);color:var(--t)}button{cursor:pointer;background:var(--a);color:#fff;border:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}input[type=checkbox]{width:18px;height:18px;padding:0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.tab{background:var(--c);color:var(--t);border:2px solid var(--l);border-radius:14px;padding:10px 6px;font-weight:600;font-size:13px;box-shadow:var(--sh);transition:.15s}.tab span{display:block;font-size:24px}
+.tab:hover{transform:translateY(-2px);border-color:var(--a)}.tab.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+.seg{display:inline-flex;background:var(--c);border:2px solid var(--l);border-radius:12px;padding:3px}.seg button{background:none;color:var(--m);padding:6px 14px}.seg button.on{background:var(--a);color:#fff}
+.chip{background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:20px;padding:6px 14px}.chip.on{background:var(--a);color:#fff}
+.banner{background:#fff4d6;color:#6a4b00;border-radius:12px;padding:8px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hello{font-size:17px;line-height:1.5}.hello b{color:var(--a)}.hero{text-align:center;padding:40px 16px}.hero h2{font-size:22px}
+.bar{display:inline-block;width:90px;height:8px;background:var(--l);border-radius:4px;margin-right:6px}.bar i{display:block;height:8px;background:var(--ok);border-radius:4px}
+[data-go],[data-ruta],[data-cli],[data-sort]{cursor:pointer}tr[data-cli]:hover,.row:hover{background:var(--bg)}.k[data-go]:hover,.rc:hover{border-color:var(--a);transform:translateY(-2px)}
+.row{display:grid;grid-template-columns:100px 1fr 140px 90px;gap:8px;align-items:center;padding:5px 0}.row div{background:var(--l);height:16px;border-radius:8px;overflow:hidden}.row i{display:block;height:16px}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0}.stack i{display:block}.dot{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 4px 0 8px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.rc{margin:0;cursor:pointer;transition:.15s}.rc h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.pill{padding:3px 10px;border-radius:12px;font-size:13px;font-weight:700;color:#fff}.pill.ok{background:var(--ok);color:#fff}.pill.warn{background:var(--warn);color:#222}.pill.bad{background:var(--bad);color:#fff}
+@media(max-width:600px){.row{grid-template-columns:70px 1fr 100px}.row small{display:none}.tabs{grid-template-columns:repeat(3,1fr)}}
+</style></style><main>
+<header><h1>📊 Visor de Cartera</h1><div class="bar2"><button id="open">📂 Conectar Excel</button><button id="re">🔄 Actualizar</button><input type="file" id="file" accept=".xlsx" hidden>
+<label>📅 Fecha de corte<select id="day"></select></label><label>🛣️ Ruta<select id="ruta"><option value="">Todas las rutas</option></select></label>
+<details><summary>⚙️ Opciones</summary><label>Moroso desde<select id="mora"><option value="1">1 día de atraso</option><option value="31" selected>31 días de atraso</option><option value="61">61 días de atraso</option><option value="91">91 días de atraso</option></select></label><label><span><input type="checkbox" id="dd"> Excluir notas repetidas</span></label></details></div>
+<p id="st">Todo se procesa en tu equipo; tus datos no se suben a ningún lado.</p></header>
+<div id="tabs" class="tabs"></div><nav id="unit"></nav>
+<div id="out"><div class="hero"><h2>👋 Bienvenido</h2><p class="m">1. Pulsa <b>Conectar Excel</b> y elige <i>Concentrado_de_saldos.xlsx</i> (o arrástralo aquí).<br>2. Elige una pestaña: Resumen, Clientes o Rutas.<br>3. Cuando guardes el Excel, el visor se actualiza solo.</p></div></div></main>
+<script>
+// ---------- Lectura del xlsx ----------
+async function zip(f){const t=new DataView(await f.slice(-66000).arrayBuffer());let p=t.byteLength-22;while(p>=0&&t.getUint32(p,true)!==0x06054b50)p--;
+ const n=t.getUint16(p+10,true),size=t.getUint32(p+12,true),off=t.getUint32(p+16,true),d=new DataView(await f.slice(off,off+size).arrayBuffer()),m={};let q=0;
+ for(let i=0;i<n;i++){const l=d.getUint16(q+28,true),name=new TextDecoder().decode(new Uint8Array(d.buffer,q+46,l));m[name]={c:d.getUint32(q+20,true),o:d.getUint32(q+42,true),z:d.getUint16(q+10,true)};q+=46+l+d.getUint16(q+30,true)+d.getUint16(q+32,true)}
+ return async name=>{const e=m[name],h=new DataView(await f.slice(e.o,e.o+30).arrayBuffer()),s=e.o+30+h.getUint16(26,true)+h.getUint16(28,true),r=f.slice(s,s+e.c).stream();return(e.z?r.pipeThrough(new DecompressionStream('deflate-raw')):r).pipeThrough(new TextDecoderStream())}}
+async function chunks(stream,end,cb){const r=stream.getReader();let b='';for(;;){const{value,done}=await r.read();if(done)break;b+=value;let a=0,i;while((i=b.indexOf(end,a))>=0){cb(b.slice(a,i));a=i+end.length}b=b.slice(a)}return b}
+const un=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+const text=async s=>new Response(s.pipeThrough(new TextEncoderStream())).text();
+async function readBook(f){const get=await zip(f),wb=await text(await get('xl/workbook.xml')),rel=await text(await get('xl/_rels/workbook.xml.rels'));
+ const path=n=>{const id=wb.match(new RegExp('<sheet name="'+n+'"[^>]*r:id="(\\w+)"'));if(!id)throw Error('Falta la hoja '+n);const tag=rel.match(new RegExp('<Relationship [^>]*Id="'+id[1]+'"[^>]*>'))[0];return'xl/'+tag.match(/Target="\/?(?:xl\/)?([^"]+)"/)[1]};
+ const ss=[];await chunks(await get('xl/sharedStrings.xml'),'</si>',x=>ss.push(un([...x.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(m=>m[1]).join(''))));
+ const sheet=async(n,cb)=>chunks(await get(path(n)),'</row>',x=>{const o={};for(const m of x.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const v=(m[3]||'').match(/<(?:v|t)(?: [^>]*)?>([^<]*)</);if(!v)continue;o[m[1]]=m[2].includes('t="s"')?ss[v[1]]:/t="(str|inlineStr|e)"/.test(m[2])?un(v[1]):+v[1]}cb(o)});
+ const days=new Map(),ap=[];
+ await sheet('DB_SALDO',o=>{if(typeof o.A!=='number'||typeof o.I!=='number')return;let a=days.get(o.A);if(!a)days.set(o.A,a=[]);const folio=String(o.G??''),pre=folio.slice(0,5);
+  a.push({id:String(o.D),n:String(o.E??o.D).split(/\s+-|-\s+/)[0].replace(/\s+/g,' ').trim(),f:o.F,folio,v:o.H??0,s:o.I,r:/^(RUT|USU)/.test(pre)?pre:'Antiguas'})});
+ await sheet('AP-CI',o=>{if(typeof o.A==='number'&&o.C)ap.push({d:o.A,id:String(o.C),n:String(o.D).split(' - ')[0],ini:o.E,act:o.F,cat:o.I,why:o.J})});
+ ap.sort((a,b)=>a.d-b.d);return{days,ap,dates:[...days.keys()].sort((a,b)=>a-b)}}
+// ---------- Cálculos ----------
+function rows(B,d,dd,ru){let a=B.days.get(d);if(ru)a=a.filter(x=>x.r===ru);if(dd){const s=new Set();a=a.filter(x=>{const k=[x.id,x.folio,x.f,x.s].join('|');return!s.has(k)&&s.add(k)})}return a}
+function sum(B,d,dd,mora,ru){const t={d,tot:0,ven:0,mor:0};for(const x of rows(B,d,dd,ru)){const at=d-x.v;t.tot+=x.s;if(at>0)t.ven+=x.s;if(at>=mora)t.mor+=x.s}t.ok=t.tot-t.ven;return t}
+function analyze(B,d,mora,dd,ru){const R=rows(B,d,dd,ru),cli={},rut={},age=[0,0,0,0,0,0],z=()=>({tot:0,ven:0,mor:0,b:[0,0,0,0,0,0]});
+ for(const x of R){const at=d-x.v,k=at<=0?0:at<=30?1:at<=60?2:at<=90?3:at<=120?4:5,c=cli[x.id]??={id:x.id,n:x.n,rs:new Set(),max:0,...z()},u=rut[x.r]??={r:x.r,c:new Set(),...z()};
+  c.rs.add(x.r);u.c.add(x.id);age[k]+=x.s;for(const g of[c,u]){g.tot+=x.s;g.b[k]+=x.s;if(at>0)g.ven+=x.s;if(at>=mora)g.mor+=x.s}c.max=Math.max(c.max,at)}
+ const ci={},cv={};for(const a of B.ap){if(a.d>d)continue;if(a.cat==='INCOBRABLES')ci[a.id]??={...a,ini:a.act};else cv[a.id]=a}
+ const inc=Object.values(ci).filter(a=>!ru||cli[a.id]).map(a=>{const now=cli[a.id]?.tot||0;return{...a,now,av:a.ini?Math.max(0,(a.ini-now)/a.ini):0}});
+ const con=Object.values(cv).filter(a=>!ci[a.id]&&(!ru||cli[a.id])).map(a=>{const now=cli[a.id]?.ven||0;return{...a,now,av:a.ini?Math.max(0,Math.min(1,(a.ini-now)/a.ini)):0}});
+ const dup=rows(B,d,false,ru).reduce((s,x)=>s+x.s,0)-rows(B,d,true,ru).reduce((s,x)=>s+x.s,0);
+ return{t:sum(B,d,dd,mora,ru),b:age,cli,rut:Object.values(rut).sort((a,b)=>b.tot-a.tot),inc,con,dup}}
+// ---------- Pantalla ----------
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),money=v=>(v||0).toLocaleString('es-MX',{style:'currency',currency:'MXN'}),pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'—',
+ fd=d=>new Date((d-25569)*864e5).toLocaleDateString('es-MX',{timeZone:'UTC',day:'2-digit',month:'short',year:'2-digit'}),
+ esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sm=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const AGE=['Al día','1-30','31-60','61-90','91-120','Más de 120'],COL=['#12805c','#d9a400','#e87d1e','#d9534f','#b0305c','#6f2c91'],
+ TABS=[['🏠','Resumen'],['👥','Clientes'],['🚚','Rutas'],['📈','Evolución'],['🤝','Convenios e incobrables'],['🔎','Revisar']];
+let B,handle,file,stamp,busy,A,W,V,list=[];
+const S={ec:'',ecv:'',ep:60,pend:false,tab:0,unit:'$',age:-1,sit:'',q:'',sort:'tot',open:'',n:60};
+const val=(v,base)=>S.unit==='%'?pct(v,base):money(v),
+ table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.join('')+'</table>',tr=(c,at='')=>'<tr '+at+'>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>',
+ sec=(t,b,help='')=>'<section><h2>'+t+'</h2>'+(help?'<p class="m">'+help+'</p>':'')+b+'</section>',
+ bar=v=>'<span class="bar"><i style="width:'+v*100+'%"></i></span>'+(v*100).toFixed(1)+'%',
+ stack=b=>{const t=sm(b,x=>Math.max(0,x));return'<div class="stack">'+b.map((x,i)=>x>0?'<i title="'+AGE[i]+': '+money(x)+' ('+pct(x,t)+')" style="width:'+x/t*100+'%;background:'+COL[i]+'"></i>':'').join('')+'</div>'},
+ legend=()=>'<p>'+AGE.map((n,i)=>'<span class="dot" style="background:'+COL[i]+'"></span>'+n+' ').join('')+'</p>',
+ diff=(v,up)=>'<span class="'+(Math.abs(v)<(S.unit==='%'?.05:1)?'m':(v>0)===up?'ok':'bad')+'">'+(v>0?'▲ ':'▼ ')+(S.unit==='%'?Math.abs(v).toFixed(1)+' pts':money(Math.abs(v)))+'</span>',
+ chg=(x,p,k,up)=>diff(S.unit==='%'?(x[k]/x.tot-p[k]/p.tot)*100||0:x[k]-p[k],up);
+const sit=i=>A.inc.some(x=>x.id===i)?'Incobrable':A.con.some(x=>x.id===i)?'Convenio':A.cli[i]?.ven>0?'Sin acuerdo':'Al día';
+function resumen(){const t=A.t,p=W.at(-2)||t,cl=Object.values(A.cli),inc=sm(A.inc,x=>x.now),con=sm(A.con,x=>x.now);
+ const card=(ic,n,v,s,go,c2)=>'<div class="k" data-go="'+go+'" style="--c2:'+c2+'"><span class="ic">'+ic+'</span> <small>'+n+'</small><b>'+(S.unit==='%'?pct(v,t.tot):money(v))+'</b><small>'+(S.unit==='%'?money(v):pct(v,t.tot)+' de la cartera')+'</small><div>'+s+'</div></div>';
+ const max=Math.max(...A.b,1),top=cl.filter(c=>c.mor>0).sort((a,b)=>b.mor-a.mor).slice(0,8),ru=V.ru?' de la ruta <b>'+V.ru+'</b>':'';
+ return'<section class="hello">Al <b>'+fd(V.d)+'</b> la cartera'+ru+' suma <b>'+money(t.tot)+'</b>. <b class="'+(t.ven/t.tot<.2?'ok':'bad')+'">'+pct(t.ok,t.tot)+'</b> está al día y <b>'+pct(t.ven,t.tot)+'</b> vencido. '+(top[0]?'Lo más urgente: <b>'+esc(top[0].n)+'</b> ('+money(top[0].mor)+', '+top[0].max+' días).':'No hay clientes morosos 🎉')+'</section>'+
+ '<div class="g">'+card('💰','Cartera total',t.tot,diff(S.unit==='%'?0:t.tot-p.tot,false),'age:-1','var(--a)')+card('✅','Al día',t.ok,chg(t,p,'ok',true),'age:0','var(--ok)')+card('⏰','Vencido',t.ven,chg(t,p,'ven',false),'sit:Vencidos','var(--warn)')+card('🚨','Morosos ('+$('mora').value+'+ días)',t.mor,chg(t,p,'mor',false),'sit:Morosos','var(--bad)')+card('🤝','En convenio',con,'<small>'+A.con.length+' cuentas</small>','sit:Convenio','var(--a2)')+card('⛔','Incobrable',inc,'<small>'+A.inc.length+' cuentas</small>','sit:Incobrable','#6f2c91')+'</div><p class="m">👆 Toca una tarjeta o una barra para ver sus clientes. Cambios vs. '+fd(p.d)+'.</p>'+
+ sec('¿Qué tan atrasada está la cartera?',A.b.map((x,i)=>'<div class="row" data-go="age:'+i+'"><span>'+AGE[i]+'</span><div><i style="width:'+Math.max(0,x)/max*100+'%;background:'+COL[i]+'"></i></div><b>'+val(x,t.tot)+'</b><small>'+cl.filter(c=>c.b[i]>0).length+' clientes</small></div>').join(''))+
+ sec('A quién cobrar primero',table(['Cliente','Moroso','Máx. días','Situación'],top.map(c=>tr([esc(c.n),val(c.mor,t.tot),c.max>3000?'sin fecha':c.max,sit(c.id)],'data-cli="'+esc(c.id)+'"'))))}
+function filtered(){const k=S.q.toLowerCase(),key=c=>S.sort==='n'?c.n:S.sort==='tot'?c.tot:S.sort==='max'?c.max:c.b[+S.sort];
+ return Object.values(A.cli).filter(c=>{const s=sit(c.id);return(S.age<0||c.b[S.age]>0)&&(!S.sit||S.sit===s||S.sit==='Vencidos'&&c.ven>0||S.sit==='Morosos'&&c.mor>0)&&(c.n+' '+c.id).toLowerCase().includes(k)})
+ .sort((a,b)=>S.sort==='n'?a.n.localeCompare(b.n):key(b)-key(a))}
+function clientTable(){list=filtered();const tot=sm(list,c=>S.age<0?c.tot:c.b[S.age]),h=(k,n)=>'<a data-sort="'+k+'">'+n+(S.sort===k?' ▼':'')+'</a>';
+ const rows=list.slice(0,S.n).map(c=>{let r=tr([(S.open===c.id?'▾ ':'▸ ')+esc(c.n)+' <small>'+esc(c.id)+'</small>',[...c.rs].join(', '),...c.b.map((x,i)=>x?'<span style="color:'+(i===S.age?COL[i]:'inherit')+'">'+val(x,c.tot)+'</span>':'—'),S.unit==='%'?pct(c.tot,A.t.tot):money(c.tot),sit(c.id)],'data-cli="'+esc(c.id)+'"');
+  if(S.open===c.id)r+='<tr><td colspan="10">'+table(['Folio','Fecha','Vence','Días de atraso','Saldo'],rowsOf(c.id).map(x=>tr([esc(x.folio),x.f?fd(x.f):'—',x.v?fd(x.v):'sin fecha',!x.v?'—':Math.max(0,V.d-x.v),money(x.s)])))+'</td></tr>';return r});
+ return'<p><b>'+list.length+' clientes</b> · '+money(tot)+(S.age<0?'':' en '+AGE[S.age])+'</p>'+table([h('n','Cliente'),'Ruta',...AGE.map((n,i)=>h(''+i,n)),h('tot','Total'),'Situación'],rows)+(list.length>S.n?'<button data-more="1">Ver más</button>':'')}
+const rowsOf=id=>rows(B,V.d,V.dd,V.ru).filter(x=>x.id===id).sort((a,b)=>a.v-b.v);
+function clientes(){const cl=Object.values(A.cli),chip=(i,n)=>'<button class="chip'+(S.age===i?' on':'')+'" data-age="'+i+'">'+n+' ('+cl.filter(c=>i<0||c.b[i]>0).length+')</button>';
+ return sec('Clientes por antigüedad','<nav>'+chip(-1,'Todos')+AGE.map((n,i)=>chip(i,n)).join('')+'</nav><nav><input id="q" placeholder="Buscar cliente o ID" value="'+esc(S.q)+'"><select id="sit">'+['','Vencidos','Morosos','Sin acuerdo','Convenio','Incobrable','Al día'].map(x=>'<option value="'+x+'"'+(S.sit===x?' selected':'')+'>'+(x||'Toda situación')+'</option>').join('')+'</select><button data-csv="1">Descargar lista (CSV)</button><button class="chip" data-clear="1">Quitar filtros</button></nav><div id="ct">'+clientTable()+'</div>','Toca un cliente para ver sus notas. En modo %, cada columna es la parte del saldo de ese cliente y «Total» su peso en la cartera.')}
+const got=()=>{try{return JSON.parse(localStorage.getItem('visor_atendidos')||'{}')}catch(e){return{}}},TODAY=new Date().toISOString().slice(0,10),tone=p=>p<.15?'ok':p<.3?'warn':'bad';
+function rutas(){return V.ru?detalle():listaRutas()}
+function listaRutas(){const before=Object.fromEntries(analyze(B,(W.at(-2)||A.t).d,V.mora,V.dd,'').rut.map(r=>[r.r,r]));
+ return sec('🚚 Elige una ruta para atenderla','<div class="rg">'+A.rut.map(r=>{const p=before[r.r]||r,pv=r.ven/r.tot||0;return'<div class="rc" data-ruta="'+r.r+'"><h3>'+r.r+'<span class="pill '+tone(pv)+'">'+(pv*100).toFixed(0)+'% vencido</span></h3><b style="font-size:22px">'+money(r.tot)+'</b><br><small>'+r.c.size+' clientes · morosos '+val(r.mor,r.tot)+'</small>'+stack(r.b)+'<small>Cambio vencido: </small>'+chg(r,p,'ven',false)+'</div>'}).join('')+'</div>'+legend(),'Toca una ruta para ver qué clientes atender.')+
+ sec('Comparación de rutas',table(['Ruta','Clientes','Total',...AGE,'Moroso'],A.rut.map(r=>tr(['<b>'+r.r+'</b>',r.c.size,money(r.tot),...r.b.map(x=>val(x,r.tot)),val(r.mor,r.tot)],'data-ruta="'+r.r+'"'))),'En modo %, cada saldo es la parte de esa ruta.')}
+function detalle(){const r=A.rut[0]||{tot:0,ven:0,mor:0,b:[0,0,0,0,0,0],c:new Set()},g=got(),L=Object.values(A.cli).filter(c=>c.ven>0).sort((a,b)=>b.mor-a.mor||b.ven-a.ven),done=L.filter(c=>g[TODAY+c.id]).length,shown=L.filter(c=>!S.pend||!g[TODAY+c.id]),k=(ic,n,v,s)=>'<div class="k"><span class="ic">'+ic+'</span> <small>'+n+'</small><b>'+v+'</b><small>'+s+'</small></div>';
+ return'<button data-ruta="" class="chip">← Todas las rutas</button><h2 style="margin:12px 0">🚚 Atender ruta '+esc(V.ru)+'</h2><div class="g">'+k('💰','Cartera',money(r.tot),r.c.size+' clientes')+k('⏰','Vencido',val(r.ven,r.tot),pct(r.ven,r.tot)+' de la ruta')+k('🚨','Morosos',val(r.mor,r.tot),L.filter(c=>c.mor>0).length+' clientes')+k('✅','Atendidos hoy',done+' de '+L.length,'Se guarda en este equipo')+'</div>'+
+ sec('Mezcla de antigüedad',stack(r.b)+legend())+sec('Clientes por atender','<nav><button class="chip'+(S.pend?' on':'')+'" data-pend="1">Solo pendientes</button><button class="chip" data-go="age:-1">Ver todos los clientes de la ruta</button></nav>'+
+ table(['✔','Cliente','Vencido','Moroso','Máx. días','Situación'],shown.slice(0,S.n+40).map(c=>{let h=tr(['<input type="checkbox" data-chk="'+esc(c.id)+'"'+(g[TODAY+c.id]?' checked':'')+'>',(S.open===c.id?'▾ ':'▸ ')+esc(c.n),money(c.ven),money(c.mor),c.max>3000?'sin fecha':c.max,sit(c.id)],'data-cli="'+esc(c.id)+'"');
+ if(S.open===c.id)h+='<tr><td colspan="6">'+table(['Folio','Fecha','Vence','Días de atraso','Saldo'],rowsOf(c.id).map(x=>tr([esc(x.folio),x.f?fd(x.f):'—',x.v?fd(x.v):'sin fecha',!x.v?'—':Math.max(0,V.d-x.v),money(x.s)])))+'</td></tr>';return h}),'Ordenados del más urgente al menos. Toca un cliente para ver sus notas.'))}
+function chart(a){const p=S.unit==='%',ks=p?['okp','venp']:['tot','ok','ven'],d=a.map(x=>({...x,okp:x.ok/x.tot*100||0,venp:x.ven/x.tot*100||0})),max=p?100:Math.max(...a.map(x=>x.tot),1)*1.05,X=i=>70+i*920/Math.max(1,a.length-1),Y=v=>200-v/max*190;
+ return'<svg viewBox="0 0 1000 220" width="100%" style="min-width:600px">'+[0,.5,1].map(f=>'<line x1="70" x2="990" y1="'+Y(max*f)+'" y2="'+Y(max*f)+'" stroke="var(--l)"/><text x="0" y="'+(Y(max*f)+4)+'" fill="var(--m)" font-size="11">'+(p?max*f+'%':'$'+(max*f/1e6).toFixed(1)+' M')+'</text>').join('')+ks.map(k=>'<polyline fill="none" stroke="var(--'+(k==='tot'?'a':k[0]==='o'?'ok':'bad')+')" stroke-width="2.5" points="'+d.map((x,i)=>X(i)+','+Y(x[k])).join(' ')+'"/>').join('')+'<text x="70" y="216" fill="var(--m)" font-size="11">'+fd(a[0].d)+'</text><text x="990" y="216" text-anchor="end" fill="var(--m)" font-size="11">'+fd(a.at(-1).d)+'</text></svg><small>'+(p?'':'Azul: total · ')+'Verde: al día · Rojo: vencido</small>'}
+function serie(id,P){return B.dates.filter(x=>x<=V.d&&x>=V.d-P).map(x=>{let n=0,ven=0,mor=0,tot=0,max=0;for(const r of rows(B,x,V.dd))if(!id||r.id===id){const at=x-r.v;tot+=r.s;if(at>0){n++;ven+=r.s;max=Math.max(max,at)}if(at>=V.mora)mor+=r.s}return{d:x,n,ven,mor,tot,max}})}
+function plot(a,ks,bars){const pc=S.unit==='%'&&!bars,H=210,mx=Math.max(...ks.flatMap(q=>a.map(x=>x[q.k])),1)*1.1,X=i=>60+i*920/Math.max(1,a.length-1),Y=v=>H-25-v/mx*(H-40),bw=Math.max(3,920/a.length*.7),
+ f=v=>bars?Math.round(v):pc?v.toFixed(0)+'%':'$'+(v>=1e6?(v/1e6).toFixed(1)+' M':(v/1e3).toFixed(0)+' k');
+ return'<svg viewBox="0 0 1000 '+H+'" width="100%" style="min-width:560px">'+[0,.5,1].map(g=>'<line x1="60" x2="990" y1="'+Y(mx*g)+'" y2="'+Y(mx*g)+'" stroke="var(--l)"/><text x="0" y="'+(Y(mx*g)+4)+'" fill="var(--m)" font-size="11">'+f(mx*g)+'</text>').join('')+
+ ks.map(q=>bars?a.map((x,i)=>'<rect x="'+(X(i)-bw/2)+'" y="'+Y(x[q.k])+'" width="'+bw+'" height="'+(H-25-Y(x[q.k]))+'" rx="2" fill="'+q.c+'"><title>'+fd(x.d)+': '+f(x[q.k])+'</title></rect>').join(''):'<polyline fill="none" stroke="'+q.c+'" stroke-width="3" points="'+a.map((x,i)=>X(i)+','+Y(x[q.k])).join(' ')+'"/>'+a.map((x,i)=>'<circle cx="'+X(i)+'" cy="'+Y(x[q.k])+'" r="3.5" fill="'+q.c+'"><title>'+fd(x.d)+': '+f(x[q.k])+'</title></circle>').join('')).join('')+
+ '<text x="60" y="206" fill="var(--m)" font-size="11">'+fd(a[0].d)+'</text><text x="990" y="206" text-anchor="end" fill="var(--m)" font-size="11">'+fd(a.at(-1).d)+'</text></svg><small>'+ks.map(q=>'<span class="dot" style="background:'+q.c+'"></span>'+q.l).join(' ')+'</small>'}
+function concl(id,sr,P){const nm=id?A.cli[id]?.n||id:'La cartera',f=sr[0],l=sr.at(-1);if(sr.length<2)return{t:'Hay muy pocos cortes en este periodo para concluir.',c:'m'};
+ if(!f.ven&&!l.ven)return{t:'✅ '+nm+' no ha tenido notas vencidas en los últimos '+P+' días.',c:'ok'};
+ const dv=l.ven-f.ven,dn=l.n-f.n,up=dv>f.ven*.1+1,dn_=dv<-f.ven*.1-1,pk=sr.reduce((m,x)=>x.ven>m.ven?x:m,f),t=[];
+ t.push('Hace '+P+' días ('+fd(f.d)+') '+nm+' tenía '+f.n+' nota(s) vencida(s) por '+money(f.ven)+'; hoy tiene '+l.n+' por '+money(l.ven)+' ('+(dv>=0?'+':'−')+money(Math.abs(dv))+(f.ven?', '+(dv>=0?'+':'−')+Math.abs(dv/f.ven*100).toFixed(0)+'%':'')+').');
+ t.push(up?'🔺 La deuda vencida va en aumento'+(dn>0?': se sumaron '+dn+' nota(s) vencida(s).':'.'):dn_?'🟢 La deuda vencida va disminuyendo'+(dn<0?': se liquidaron '+(-dn)+' nota(s).':'.'):'➖ La deuda vencida se mantiene estable'+(dv>0?', con un ligero aumento.':dv<0?', con una ligera baja.':'.'));
+ if(pk.d!==l.d&&pk.ven>l.ven*1.05)t.push('El punto más alto fue el '+fd(pk.d)+' con '+money(pk.ven)+'.');
+ if(id&&l.max&&l.max<3000)t.push('La nota más atrasada lleva '+l.max+' días.');
+ const cr=rows(B,V.d,V.dd).filter(r=>(!id||r.id===id)&&V.d-r.v>60&&V.d-r.v<=90);if(cr.length)t.push('⚠️ En los próximos 30 días '+cr.length+' nota(s) por '+money(sm(cr,r=>r.s))+' pasarán de 90 días de atraso si no se cobran.');
+ const st=id?sit(id):'';if(st==='Convenio'||st==='Incobrable')t.push('Está marcado como '+st.toLowerCase()+'.');
+ return{t:t.join(' '),c:up?'bad':dn_?'ok':'m'}}
+function cliEvo(){const id=S.ec,P=S.ep,sr=serie(id,P);if(!sr.length)return sec('Sin datos','<p class="m">No hay cortes en este periodo.</p>');
+ const ch=(v,u)=>'<span class="'+(v>0?'bad':v<0?'ok':'m')+'">'+(v>0?'▲ ':v<0?'▼ ':'= ')+(u?Math.abs(v)+' nota(s)':money(Math.abs(v)))+'</span>',nm=id?A.cli[id]?.n||id:'Toda la cartera',cc=concl(id,sr,P),pc=S.unit==='%',a=pc?sr.map(x=>({...x,ven:x.ven/x.tot*100||0,mor:x.mor/x.tot*100||0})):sr,l=sr.at(-1),f=sr[0];
+ const sub=(()=>{const m=d=>{const o={};for(const r of rows(B,d,V.dd))if(d-r.v>0)o[r.id]=(o[r.id]||0)+r.s;return o},m0=m(f.d),m1=m(l.d);return Object.keys(m1).map(i=>({id:i,a:m0[i]||0,b:m1[i],n:A.cli[i]?.n||i})).filter(x=>x.b-x.a>1).sort((x,y)=>y.b-y.a-(x.b-x.a)).slice(0,8)})();
+ return'<nav>'+[30,60,90].map(x=>'<button class="chip'+(P===x?' on':'')+'" data-ep="'+x+'">Últimos '+x+' días</button>').join('')+'</nav>'+
+ sec('📝 Conclusión: '+esc(nm),'<p class="hello">'+cc.t.replace(/^(.*?)$/,x=>esc(x))+'</p>')+
+ '<div class="g"><div class="k" style="--c2:var(--bad)"><small>Vencido hoy</small><b>'+money(l.ven)+'</b>'+ch(l.ven-f.ven)+'</div><div class="k" style="--c2:var(--warn)"><small>Notas vencidas hoy</small><b>'+l.n+'</b>'+ch(l.n-f.n,1)+'</div><div class="k" style="--c2:#8a4df0"><small>Moroso hoy ('+V.mora+'+ días)</small><b>'+money(l.mor)+'</b>'+ch(l.mor-f.mor)+'</div><div class="k" style="--c2:var(--a)"><small>Saldo total hoy</small><b>'+money(l.tot)+'</b><small>'+(id&&l.max&&l.max<3000?'Máx. atraso '+l.max+' días':'')+'</small></div></div>'+
+ sec('💵 '+(pc?'% vencido del saldo':'Monto vencido')+' en el tiempo',plot(a,[{k:'ven',c:'#e0483e',l:'Vencido'},{k:'mor',c:'#8a4df0',l:'Moroso ('+V.mora+'+ días)'}]))+
+ sec('🧾 Cantidad de notas vencidas',plot(sr,[{k:'n',c:'#f0a000',l:'Notas vencidas'}],true))+
+ sec('Detalle por corte',table(['Corte','Notas vencidas','Vencido','Moroso','Saldo total','Máx. días'],sr.slice(-15).reverse().map(x=>tr([fd(x.d),x.n,val(x.ven,x.tot),val(x.mor,x.tot),money(x.tot),id?(x.max>3000?'sin fecha':x.max||'—'):'—']))))+
+ sec('🔺 Clientes cuyo vencido más aumentó en '+P+' días',sub.length?table(['Cliente','Hace '+P+' días','Hoy','Aumento'],sub.map(x=>tr([esc(x.n),money(x.a),money(x.b),'<span class="bad">+'+money(x.b-x.a)+'</span>'],'data-ec="'+esc(x.id)+'"'))):'<p class="m">Ningún cliente aumentó su vencido en este periodo 🎉</p>','Toca un cliente para ver su evolución.')}
+function evolucion(){const cl=Object.values(A.cli).sort((a,b)=>a.n.localeCompare(b.n));
+ return sec('👤 Evolución por cliente','<nav><input id="ec" list="cl" style="flex:1;min-width:240px" placeholder="🔍 Escribe o elige un cliente (vacío = toda la cartera)" value="'+esc(S.ecv)+'"><datalist id="cl">'+cl.map(c=>'<option value="'+esc(c.n+' · '+c.id)+'">').join('')+'</datalist><button class="chip" data-ec="">Toda la cartera</button></nav><p class="m">Mira cómo cambian sus notas vencidas en 30, 60 o 90 días.</p>')+'<div id="evc">'+cliEvo()+'</div>'+evolGlobal()}
+function evolGlobal(){const hist=B.dates.filter(x=>x<=V.d).slice(-60).map(x=>sum(B,x,V.dd,V.mora,V.ru));
+ const t=(a,all)=>table(['Corte','Total','Al día','Vencido','Moroso','Cambio vencido'],a.map((x,i)=>tr([fd(x.d),money(x.tot),val(x.ok,x.tot),val(x.ven,x.tot),val(x.mor,x.tot),i?chg(x,a[i-1],'ven',false):'—'])).slice(all).reverse());
+ return sec('Comparativo semanal',t(W,-8),'Último corte de cada semana.')+sec('Saldo diario (60 cortes)',chart(hist)+t(hist,-10))}
+function convenios(){const f=(a,t)=>sec(t,table(['Cliente',t.includes('conv')?'Nota':'Motivo','Deuda inicial','Saldo hoy','Recuperado','Avance'],[...a].sort((x,y)=>y.now-x.now).map(c=>tr([esc(c.n),t.includes('conv')?(c.now>c.ini+1?'<span class="bad">Debe más que al inicio</span>':Math.abs(c.now-c.act)>5000?'AP-CI dice '+money(c.act):''):esc(c.why),money(c.ini),money(c.now),val(Math.max(0,c.ini-c.now),c.ini),bar(c.av)],'data-cli="'+esc(c.id)+'"'))));
+ return f(A.con,'Cuentas con convenio')+f(A.inc,'Cuentas incobrables')}
+function revisar(){const R=rows(B,V.d,V.dd,V.ru);return sec('Revisar en los datos','<ul><li>Notas repetidas: <b>'+money(A.dup)+'</b> '+(V.dd?'(excluidas)':'(incluidas, igual que en el Excel)')+'</li><li>Última captura en AP-CI: '+fd(Math.max(...B.ap.filter(a=>a.d<=V.d).map(a=>a.d),0))+'</li><li>Saldos negativos: '+(R.filter(x=>x.s<0).map(x=>esc(x.id+' '+x.folio+' '+money(x.s))).join(', ')||'ninguno')+'</li></ul>')}
+const draw=()=>{$('tabs').innerHTML=TABS.map((t,i)=>'<button class="tab'+(S.tab===i?' on':'')+'" data-tab="'+i+'"><span>'+t[0]+'</span>'+t[1]+'</button>').join('');
+ $('unit').innerHTML='<span class="seg">'+['$','%'].map(u=>'<button class="'+(S.unit===u?'on':'')+'" data-unit="'+u+'">'+(u==='$'?'$ Cantidades':'% Porcentajes')+'</button>').join('')+'</span>';
+ $('out').innerHTML=(V.ru&&S.tab!==2?'<div class="banner">🛣️ Viendo solo la ruta <b>'+esc(V.ru)+'</b><button data-ruta="">Ver todas</button></div>':'')+[resumen,clientes,rutas,evolucion,convenios,revisar][S.tab]()};
+function render(){if(!B)return;V={d:+$('day').value,mora:+$('mora').value,dd:$('dd').checked,ru:$('ruta').value};A=analyze(B,V.d,V.mora,V.dd,V.ru);
+ const wk=new Map();for(const x of B.dates)if(x<=V.d)wk.set(Math.floor((x-2)/7),x);W=[...wk.values()].slice(-9).map(x=>sum(B,x,V.dd,V.mora,V.ru));draw()}
+const go=p=>{Object.assign(S,{tab:1,age:-1,sit:'',q:'',sort:'tot',open:'',n:60},p);draw();scrollTo(0,0)};
+function csv(){const q=x=>'"'+String(x).replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"';const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+[['ID','Cliente','Rutas',...AGE,'Total','Situación'],...list.map(c=>[c.id,c.n,[...c.rs].join(' '),...c.b.map(x=>x.toFixed(2)),c.tot.toFixed(2),sit(c.id)])].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='clientes_cartera.csv';a.click()}
+document.onclick=e=>{const el=e.target.closest('[data-tab],[data-unit],[data-go],[data-age],[data-sort],[data-more],[data-csv],[data-clear],[data-ruta],[data-cli],[data-chk],[data-pend],[data-ec],[data-ep]');if(!el||!B)return;const d=el.dataset;
+ if(d.ep){S.ep=+d.ep;return $('evc').innerHTML=cliEvo()}
+ if('ec' in d){S.tab=3;S.ec=d.ec;S.ecv=d.ec&&A.cli[d.ec]?A.cli[d.ec].n+' · '+d.ec:'';draw();return scrollTo(0,0)}
+ if(d.chk){const o=got(),k=TODAY+d.chk;o[k]?delete o[k]:o[k]=1;try{localStorage.setItem('visor_atendidos',JSON.stringify(o))}catch(e){}return draw()}
+ if(d.pend){S.pend=!S.pend;return draw()}
+ if(d.tab){S.tab=+d.tab;draw()}else if(d.unit){S.unit=d.unit;draw()}else if(d.go){const[k,v]=d.go.split(':');go({[k]:k==='age'?+v:v,sort:k==='age'&&+v>=0?v:'tot'})}
+ else if(d.age){S.age=+d.age;S.sort=S.age<0?'tot':d.age;S.n=60;draw()}else if(d.sort){S.sort=d.sort;draw()}else if(d.more){S.n+=100;draw()}else if(d.csv)csv();else if(d.clear)go({});
+ else if('ruta' in d){$('ruta').value=d.ruta;Object.assign(S,{tab:2,open:'',age:-1,sit:'',q:'',n:60});render();scrollTo(0,0)}else if(d.cli){if(S.tab===1||S.tab===2&&V.ru){S.open=S.open===d.cli?'':d.cli;S.tab===1?$('ct').innerHTML=clientTable():draw()}else go({q:A.cli[d.cli]?.n||'',open:d.cli})}};
+document.oninput=e=>{if(e.target.id==='ec'){const v=e.target.value,m=Object.values(A.cli).find(c=>c.n+' · '+c.id===v);if(m||!v){S.ec=m?m.id:'';S.ecv=v;$('evc').innerHTML=cliEvo()}return}if(e.target.id==='q'){S.q=e.target.value;S.n=60;$('ct').innerHTML=clientTable()}};
+async function load(f){if(busy)return;busy=1;try{$('st').textContent='Leyendo '+f.name+'…';const b=await readBook(f),keep=B&&+$('day').value!==B.dates.at(-1)?$('day').value:null,ru=$('ruta').value;B=b;file=f;stamp=f.lastModified;
+ $('day').innerHTML=[...B.dates].reverse().map(d=>'<option value="'+d+'">'+fd(d)+'</option>').join('');$('day').value=keep||B.dates.at(-1);
+ $('ruta').innerHTML='<option value="">Todas las rutas</option>'+[...new Set(B.days.get(B.dates.at(-1)).map(x=>x.r))].sort().map(r=>'<option>'+r+'</option>').join('');$('ruta').value=ru;render();
+ $('st').textContent='Conectado a '+f.name+' · guardado '+new Date(stamp).toLocaleString('es-MX')+(handle?' · se actualiza al guardar':' · para actualizar, vuelve a cargarlo')}
+ catch(e){$('st').textContent='No se pudo leer: '+e.message+'. Guarda y cierra el Excel e inténtalo de nuevo.'}busy=0}
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('visor',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=no});
+const store=async v=>{const s=(await db()).transaction('h','readwrite').objectStore('h');return new Promise(ok=>{const r=v?s.put(v,'x'):s.get('x');r.onsuccess=()=>ok(r.result)})};
+$('open').onclick=async()=>{if(!window.showOpenFilePicker)return $('file').click();try{[handle]=await showOpenFilePicker();store(handle).catch(()=>{});load(await handle.getFile())}catch(e){}};
+$('re').onclick=async()=>{if(!handle)return $('file').click();if(await handle.requestPermission({mode:'read'})==='granted')load(await handle.getFile())};
+$('file').onchange=e=>{handle=null;e.target.files[0]&&load(e.target.files[0]);e.target.value=''};
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();handle=null;load(e.dataTransfer.files[0])};
+for(const i of['day','mora','dd','ruta'])$(i).onchange=render;
+setInterval(async()=>{if(!handle||!B)return;try{const f=await handle.getFile();if(f.lastModified!==stamp)load(f)}catch(e){}},20000);
+store().then(h=>{if(h){handle=h;$('st').textContent='Pulsa «Actualizar» para reconectar con '+h.name}}).catch(()=>{});
+}
+</script></html>

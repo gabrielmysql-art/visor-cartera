@@ -178,10 +178,10 @@ store().then(h=>{if(h){handle=h;$('st').textContent='Pulsa «Actualizar» para r
 // Carga automática del Excel alojado en el mismo servidor
 window.addEventListener('DOMContentLoaded', async () => {
   try {
-    const res = await fetch('./Concentrado_de_saldos_corregido.xlsx?v=' + Date.now());
+    const res = await fetch('./Concentrado_de_saldos.xlsx?v=' + Date.now());
     if (!res.ok) throw new Error('No se encontró el archivo');
     const blob = await res.blob();
-    const f = new File([blob], 'Concentrado_de_saldos_corregido.xlsx', {
+    const f = new File([blob], 'Concentrado_de_saldos.xlsx', {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       lastModified: Date.now()
     });

@@ -175,5 +175,20 @@ document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault()
 for(const i of['day','mora','dd','ruta'])$(i).onchange=render;
 setInterval(async()=>{if(!handle||!B)return;try{const f=await handle.getFile();if(f.lastModified!==stamp)load(f)}catch(e){}},20000);
 store().then(h=>{if(h){handle=h;$('st').textContent='Pulsa «Actualizar» para reconectar con '+h.name}}).catch(()=>{});
+// Carga automática del Excel alojado en el mismo servidor
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const res = await fetch('./Concentrado_de_saldos_corregido.xlsx?v=' + Date.now());
+    if (!res.ok) throw new Error('No se encontró el archivo');
+    const blob = await res.blob();
+    const f = new File([blob], 'Concentrado_de_saldos_corregido.xlsx', {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      lastModified: Date.now()
+    });
+    load(f);
+  } catch (e) {
+    console.log('Esperando conexión manual...', e);
+  }
+});
 }
 </script></html>
